@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#020309">
+  <title>Astral Atlas — Observatório do Universo</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <canvas id="gl" aria-label="Visualização tridimensional do sistema solar"></canvas>
+  <div id="labels" aria-hidden="true"></div>
+
+  <div id="loader" class="loader" role="status" aria-live="polite">
+    <span aria-hidden="true">◉</span>
+    <h1>Astral Atlas</h1>
+    <p id="loader-status">Preparando o observatório…</p>
+  </div>
+
+  <header class="topbar">
+    <div class="brand" aria-label="Astral Atlas">
+      <span class="brand-mark" aria-hidden="true">◉</span>
+      <span class="brand-name">Astral Atlas</span>
+    </div>
+
+    <div class="search">
+      <label for="search" class="sr-only">Buscar objeto astronômico</label>
+      <input id="search" type="search" placeholder="Buscar planeta ou astro…" autocomplete="off">
+      <ul id="search-results" class="results"></ul>
+    </div>
+
+    <nav class="toolbar" aria-label="Ferramentas">
+      <button id="catalog-button" type="button" aria-expanded="false">Catálogo</button>
+      <button id="settings-button" type="button" aria-expanded="false">Ajustes</button>
+      <button id="fullscreen" type="button">Tela cheia</button>
+    </nav>
+  </header>
+
+  <nav class="rail" aria-label="Escalas do universo">
+    <button type="button" data-level="3"><i></i><span>Grupo Local</span></button>
+    <button type="button" data-level="2"><i></i><span>Via Láctea</span></button>
+    <button type="button" data-level="1"><i></i><span>Sistema Solar</span></button>
+    <button type="button" data-level="0"><i></i><span>Corpo</span></button>
+  </nav>
+
+  <aside id="panel" class="panel" aria-label="Informações do corpo selecionado">
+    <button id="panel-close" class="close" type="button" aria-label="Fechar painel">×</button>
+    <div class="panel-head">
+      <div>
+        <h2 id="panel-name"></h2>
+        <p id="panel-type" class="eyebrow"></p>
+      </div>
+      <button id="favorite" class="favorite" type="button" aria-label="Favoritar">☆</button>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Detalhes">
+      <button type="button" role="tab" data-tab="summary" class="active">Resumo</button>
+      <button type="button" role="tab" data-tab="data">Dados</button>
+    </div>
+
+    <section class="tab-panel active" data-panel="summary">
+      <p id="panel-description" class="description"></p>
+      <div id="summary-stats" class="stats"></div>
+    </section>
+
+    <section class="tab-panel" data-panel="data">
+      <h3 class="catalog-group">Características físicas</h3>
+      <div id="data-stats" class="stats"></div>
+    </section>
+  </aside>
+
+  <aside id="drawer" class="drawer" aria-label="Catálogo de objetos">
+    <button id="catalog-close" class="close" type="button" aria-label="Fechar catálogo">×</button>
+    <h2>Catálogo</h2>
+    <label for="catalog-filter" class="sr-only">Filtrar catálogo</label>
+    <input id="catalog-filter" class="drawer-filter" type="search" placeholder="Filtrar…">
+    <div id="catalog-content"></div>
+  </aside>
+
+  <aside id="settings" class="settings" aria-label="Ajustes">
+    <button id="settings-close" class="close" type="button" aria-label="Fechar ajustes">×</button>
+    <h2>Ajustes</h2>
+    <label for="quality">
+      Qualidade
+      <select id="quality">
+        <option value="low">Baixa</option>
+        <option value="medium">Média</option>
+        <option value="high">Alta</option>
+      </select>
+    </label>
+    <label><input id="reduced-motion" type="checkbox">Reduzir movimento</label>
+    <button id="clear-data" type="button">Limpar dados locais</button>
+  </aside>
+
+  <footer class="dock" aria-label="Controles de tempo">
+    <div id="clock" class="clock"></div>
+    <div id="speed" class="segmented" aria-label="Velocidade da simulação"></div>
+    <button id="pause" type="button" aria-label="Pausar ou retomar">❚❚</button>
+    <button id="now" type="button">Agora</button>
+    <label class="toggle">
+      Data
+      <input id="date" type="datetime-local" aria-label="Ir para uma data">
+    </label>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script>
+    window.THREE || document.write('<script src="vendor/three.min.js"><\/script>');
+  </script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
